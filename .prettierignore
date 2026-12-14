@@ -1,0 +1,6 @@
+dist/
+data/
+outputs/
+tmp/
+public/catalog.json
+package-lock.json

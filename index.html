@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find Indian scholarships across central, state/UT, and private providers, check eligibility privately in your browser, and apply on official websites."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MahaScholar · Indian Scholarship Discovery" />
+    <meta
+      property="og:description"
+      content="Privacy-first scholarship discovery across 269 central, state/UT, and private Indian schemes. Eligibility matching runs entirely in your browser."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MahaScholar · Indian Scholarship Discovery" />
+    <meta
+      name="twitter:description"
+      content="Privacy-first scholarship discovery across 269 central, state/UT, and private Indian schemes."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>MahaScholar · Your education, within reach</title>
+  </head>
+  <body>
+    <a class="skip" href="#scholarships">Skip to scholarships</a>
+
+    <header>
+      <a href="./" class="brand" aria-label="MahaScholar home">
+        <span class="brand-icon">m<span>✦</span></span>
+        MahaScholar<span class="india">INDIA</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#scholarships">Explore scholarships</a>
+        <a href="#how-it-works">How it works</a>
+        <button type="button" class="nav-find" data-find>Find scholarships</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> BIG AMBITIONS. A LITTLE SUPPORT.</p>
+          <h1>Your next chapter.<br /><em>Made possible.</em></h1>
+          <p class="hero-description">
+            An education should open doors. Find scholarships that fit your life, understand the
+            fine print, and take your next step with confidence.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="primary" data-find>
+              Find scholarships <span class="small-star">✧</span>
+            </button>
+            <button type="button" class="secondary-btn" data-check-eligibility>
+              Check my eligibility
+            </button>
+          </div>
+          <p class="privacy-line">
+            <span aria-hidden="true">♧</span> No sign-up. No personal documents. Just possibilities.
+          </p>
+        </div>
+
+        <div
+          class="hero-art"
+          aria-label="Illustration of books, a graduation cap and a growing plant"
+          role="img"
+        >
+          <div class="art-grid"></div>
+          <span class="art-spark spark-one">✧</span>
+          <span class="art-spark spark-two">✦</span>
+          <div class="orbit"></div>
+          <div class="book book-one"><span>YOUR FUTURE</span></div>
+          <div class="book book-two"></div>
+          <div class="book book-three"></div>
+          <div class="cap">
+            <div class="cap-top"></div>
+            <div class="cap-base"></div>
+            <div class="tassel"></div>
+          </div>
+          <div class="plant"><i></i><i></i><i></i><b></b></div>
+          <div class="art-note">
+            <span>✦</span> A little help.<br /><strong>A world of possibility.</strong>
+          </div>
+          <span class="art-caption">FOR EVERY KIND OF DREAMER</span>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Our approach">
+        <div>
+          <span>◎</span>
+          <p>
+            <strong>Official sources, simplified</strong>
+            <small>Clear information. Less guesswork.</small>
+          </p>
+        </div>
+        <div>
+          <span>♧</span>
+          <p>
+            <strong>Your answers stay with you</strong>
+            <small>Matching happens in this page.</small>
+          </p>
+        </div>
+        <div>
+          <span>↗</span>
+          <p>
+            <strong>Apply directly with providers</strong>
+            <small>Always on their official website.</small>
+          </p>
+        </div>
+      </section>
+
+      <dialog id="profile" class="profile-panel" aria-labelledby="profile-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A LITTLE ABOUT YOUR STUDIES</p>
+            <h2 id="profile-title">Let’s find your possibilities.</h2>
+          </div>
+          <button type="button" id="close-profile" class="subtle">Close form</button>
+        </div>
+        <p>
+          Answer what you’re comfortable sharing. Skipped answers may need an eligibility check.
+          Everything stays in this page until you leave or clear it.
+        </p>
+        <form id="student-form" autocomplete="off">
+          <div class="form-grid" id="base-fields"></div>
+          <details id="extra-details">
+            <summary>
+              Scheme-specific details <span>Optional · improve your matches</span>
+            </summary>
+            <p>Only questions used by scholarships relevant to your education are shown.</p>
+            <div id="extra-fields" class="form-grid"></div>
+          </details>
+          <div class="form-actions">
+            <button class="primary" type="submit">Show my scholarships</button>
+            <button type="button" class="secondary-btn" data-sample-profile>
+              Try sample profile
+            </button>
+            <button type="button" id="clear-answers" class="subtle">Clear my answers</button>
+          </div>
+        </form>
+      </dialog>
+
+      <section id="scholarships" class="catalog-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OPPORTUNITIES START HERE</p>
+            <h2>
+              Find a little support.<br class="mobile-only" /> Go a long way.
+            </h2>
+          </div>
+          <span class="catalog-count" id="catalog-count">Loading catalog…</span>
+        </div>
+
+        <div class="catalog-layout">
+          <div class="filters compact-filters" aria-label="Scholarship filters">
+            <div class="quick-filters">
+              <fieldset class="provider-chips">
+                <legend>Provider type</legend>
+                <label><input type="checkbox" name="provider" value="private" /><span>Private</span></label>
+                <label
+                  ><input type="checkbox" name="provider" value="central" /><span
+                    >Central government</span
+                  ></label
+                >
+                <label
+                  ><input type="checkbox" name="provider" value="state" /><span
+                    >State government</span
+                  ></label
+                >
+              </fieldset>
+              <button type="button" id="reset-filters" class="subtle">Reset filters</button>
+            </div>
+
+            <div class="filter-tools">
+              <label class="visually-hidden" for="search">Search scholarships</label>
+              <div class="search-wrap">
+                <span aria-hidden="true">⌕</span>
+                <input id="search" type="search" placeholder="Name or provider" />
+              </div>
+
+              <div class="state-filter-control">
+                <label for="state-filter">State / UT</label>
+                <select id="state-filter">
+                  <option value="">All states / UTs</option>
+                </select>
+                <small class="filter-help"
+                  >Choose a state to browse its regional listings. Domicile eligibility must still
+                  be checked.</small
+                >
+              </div>
+
+              <label class="national-toggle">
+                <input type="checkbox" id="include-national" />
+                Also show national / unconfirmed-location schemes
+              </label>
+
+              <details class="more-filters">
+                <summary>More filters</summary>
+                <div class="advanced-filters">
+                  <div>
+                    <label for="level-filter">Education level</label>
+                    <select id="level-filter">
+                      <option value="">All education levels</option>
+                      <option value="school">School</option>
+                      <option value="diploma">Diploma</option>
+                      <option value="undergraduate">Undergraduate</option>
+                      <option value="postgraduate">Postgraduate</option>
+                      <option value="research">Research</option>
+                    </select>
+                  </div>
+
+                  <fieldset>
+                    <legend>Application status</legend>
+                    <label><input type="checkbox" name="status" value="open" /> Open now</label>
+                    <label><input type="checkbox" name="status" value="upcoming" /> Upcoming</label>
+                    <label><input type="checkbox" name="status" value="closed" /> Closed</label>
+                    <label
+                      ><input type="checkbox" name="status" value="unknown" /> Dates to confirm</label
+                    >
+                  </fieldset>
+
+                  <div>
+                    <label for="application-mode">Application type</label>
+                    <select id="application-mode">
+                      <option value="fresh">Fresh application</option>
+                      <option value="renewal">Renewal</option>
+                    </select>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="results-area">
+            <div class="results-toolbar">
+              <p id="result-count" role="status" aria-live="polite">Loading scholarships…</p>
+              <div class="toolbar-actions">
+                <button type="button" class="subtle" data-check-eligibility>
+                  Check my eligibility
+                </button>
+                <button type="button" id="toolbar-sample" class="subtle" data-sample-profile>
+                  Try sample: Maharashtra UG Engineering
+                </button>
+                <span class="sort-indicator">Open applications first</span>
+              </div>
+            </div>
+            <div id="answer-banner" hidden></div>
+            <div id="results" class="results"></div>
+            <button type="button" id="load-more" class="load-more" hidden>
+              Show more listings
+            </button>
+            <p class="catalog-footnote">
+              Coverage is expanding and is not yet exhaustive. “Listing checked” confirms the scheme
+              appears in an official source; its benefits and full eligibility may still need
+              review. Dates may change.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="coverage" class="coverage-section">
+        <p class="eyebrow">A CLEARER VIEW OF OUR COVERAGE</p>
+        <h2>Explore more opportunities.</h2>
+        <p id="coverage-summary">Loading source coverage…</p>
+        <div
+          id="portal-directory"
+          class="portal-directory"
+          aria-label="Browse scholarships by state portal"
+        ></div>
+        <div class="directory-links">
+          <a
+            href="https://scholarships.gov.in/All-Scholarships"
+            target="_blank"
+            rel="noopener noreferrer"
+            >National Scholarship Portal</a
+          >
+          <a
+            href="https://mahadbt2.maharashtra.gov.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >MahaDBT 2.0 · Maharashtra</a
+          >
+          <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer"
+            >myScheme · Central &amp; State / UT schemes</a
+          >
+        </div>
+        <p class="coverage-help">
+          These official directories can help you find schemes not yet in this catalog. Your answers
+          are never added to these links.
+        </p>
+        <details>
+          <summary>What is included, and what still needs checking?</summary>
+          <div id="coverage-details"></div>
+          <p>
+            Other state/UT departments, private trusts, universities and local awards are not fully
+            cataloged. No claim of “all Indian scholarships” is made. Read each entry’s sources and
+            verification label.
+          </p>
+          <a href="/catalog.json">View the public catalog and source inventory</a>
+        </details>
+      </section>
+
+      <section id="how-it-works" class="how">
+        <p class="eyebrow">LESS SEARCHING. MORE POSSIBILITY.</p>
+        <h2>Your next step, made simpler.</h2>
+        <div class="how-grid">
+          <article>
+            <span>01</span>
+            <h3>Tell us a little</h3>
+            <p>Share your study details, or browse straight away. No account needed.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Understand your options</h3>
+            <p>See what fits, what’s offered, and which conditions you still need to check.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Apply at the source</h3>
+            <p>Follow the official link. The provider handles your application and selection.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="./">MahaScholar<span class="india">INDIA</span></a>
+      <p>A clearer path to educational opportunity.</p>
+      <div>
+        <a href="/catalog.json">Public scholarship catalog</a>
+        <button type="button" id="privacy-info" class="subtle">Privacy &amp; sources</button>
+      </div>
+      <small>Independent scholarship guide. Not affiliated with the Government of India.</small>
+    </footer>
+
+    <dialog id="scheme-dialog" class="scheme-dialog" aria-labelledby="scheme-dialog-title">
+      <div id="scheme-dialog-content"></div>
+    </dialog>
+
+    <dialog id="info-dialog">
+      <button type="button" id="close-info" class="subtle">Close</button>
+      <h2>Your information stays yours.</h2>
+      <p>
+        Your answers live only in page memory. We use no accounts, analytics, cookies, browser
+        storage, or answer-bearing URLs. Leaving or reloading clears them.
+      </p>
+      <p>
+        Only the public catalog and site assets are requested. Clicking an official link leaves this
+        website; the provider’s privacy policy then applies.
+      </p>
+      <h3>About the catalog</h3>
+      <p>
+        <span id="info-catalog-count">Catalog entries</span> are drawn from official public sources.
+        Each entry shows its own verification date. An entry’s verification date means its recorded
+        facts were checked, not that every eligibility detail or current-year guideline is known.
+        Unverified details are marked for review.
+      </p>
+      <a
+        href="https://scholarships.gov.in/All-Scholarships"
+        target="_blank"
+        rel="noopener noreferrer"
+        >National Scholarship Portal listing</a
+      >
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
